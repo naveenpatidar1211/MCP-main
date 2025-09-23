@@ -1,0 +1,58 @@
+# Project Overview
+
+This project is an implementation of an MCP (Model Context Protocol) client and server. The client utilizes OpenAI's language model and a Gradio interface to interact with users, while the server provides tools that integrate with Gmail and Google Calendar.
+
+## Client Details
+
+- **Language Model**: OpenAI's API is used for processing user queries and generating responses.
+- **Interface**: Gradio is used to create a user-friendly interface for interaction.
+- **Connection**: The client connects to the MCP server using a URL, which must be publicly accessible for OpenAI's API to interact with it.
+
+## Server Details
+
+- **Tools**: The server hosts tools for interacting with Gmail and Google Calendar.
+- **Gmail Integration**: Allows sending emails, creating drafts, and managing labels.
+- **Google Calendar Integration**: Supports listing events, creating events, and checking availability.
+
+## How It Works
+
+1. **Client Requests**: The client sends user queries to OpenAI's API.
+2. **OpenAI Processing**: OpenAI processes these queries and determines which MCP server tools to utilize.
+3. **Tool Execution**: The selected tools on the MCP server are executed to perform tasks like sending emails or managing calendar events.
+4. **Response Handling**: Results from the MCP server tools are sent back to the client and displayed through the Gradio interface.
+
+## Code Structure
+
+- **client.py**:
+  - Contains the `UniversalMCPClientWrapper` class, which manages server connections and tool interactions.
+  - Implements functions for connecting to the server, refreshing tool caches, and processing messages.
+  - Uses Gradio to create an interactive UI for users.
+
+- **mcp_server.py**:
+  - Defines the MCP server setup and registers tools for Gmail and Google Calendar.
+  - Each tool is implemented as a function decorated with `@mcp.tool()`.
+  - Tools include sending emails, creating calendar events, and more.
+
+- **gmail.py**:
+  - Implements the `GmailManager` class for handling Gmail operations.
+  - Provides methods for sending emails, creating drafts, and managing labels.
+
+- **google_calendar.py**:
+  - Contains the `GoogleCalendarManager` class for Google Calendar interactions.
+  - Methods include listing events, creating events, and checking availability.
+
+## Running the Project
+
+- The project requires two terminals: one for the client and one for the server.
+- The server must be exposed to the internet using a tool like ngrok to allow the client to connect.
+
+## Technical Stack
+
+- **Python**: The entire project is implemented in Python.
+- **Dependencies**: Managed using a `requirements.txt` file, which includes necessary libraries like `gradio`, `fastapi`, and `openai`.
+
+This file provides an overview of the project, which can be used to discuss or analyze the code with an LLM or other collaborators.
+
+
+my next project - Resume parser,
+it was a project on django but my part was only extracting information from resume and filling it in the database and generating new resume in a particular format from the data from database
